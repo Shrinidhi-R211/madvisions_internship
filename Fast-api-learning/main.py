@@ -1,10 +1,26 @@
-# Comment : To run this FastAPI Use "uvicorn main:app --reload"
+# To run this FastAPI App Use "uvicorn main:app --reload"
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from fastapi.middleware.cors import CORSMiddleware
+from contextlib import asynccontextmanager
+from bson import ObjectId
 
-app = FastAPI()
+from database import (
+    connect_to_mongodb,
+    close_mongodb_connection,
+    tasks_collection
+)
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    await connect_to_mongodb()
+
+    yield
+
+    await close_mongodb_connection()
+
+app = FastAPI(lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -34,20 +50,19 @@ class TaskPatch(BaseModel):
 
     completed : bool | None = None
 
-tasks = [ ]
-
 @app.get("/")
 def home():
     return {"message" : "Welcome to FASTAPI Server!"}
 
-@app.post("/tasks", status_code = 201)
-def create_task(task : TaskCreate) :
+@app.post("/api/tasks", status_code = 201)
+async def create_task(task : TaskCreate) :
     new_task = {
-        "id" : len(tasks) + 1,
         "title" : task.title,
         "completed" : task.completed
     }
-    tasks.append(new_task)
+    result = await tasks_collection.insert_one(new_task)
+
+    new_task["_id"] = str(result.inserted_id)
 
     return {
         "message" : "Task created successfully!",
@@ -55,72 +70,94 @@ def create_task(task : TaskCreate) :
     }
 
 @app.put("/api/tasks/{task_id}")
-def update_task(task_id : int, updated_task : TaskUpdate) :
-    for task in tasks:
-        if task["id"] == task_id:
+async def update_task(task_id : str, updated_task : TaskUpdate) :
 
-            task["title"] = updated_task.title
-            task["completed"] = updated_task.completed
+    if not ObjectId.is_valid(task_id):
+        raise HTTPException(status_code=400, detail="Invalid task ID")
 
-            return {
-                "message" : "Task Updated successfully!",
-                "task" : task
+    result = await tasks_collection.update_one(
+        {"_id": ObjectId(task_id)},
+        {
+            "$set": {
+                "title": updated_task.title,
+                "completed": updated_task.completed
             }
-    raise HTTPException(
-        status_code = 404,            
-        detail = "Task Not Found..."
+        }
     )
+
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Task not found")
+
+    task = await tasks_collection.find_one({"_id": ObjectId(task_id)})
+    task["_id"] = str(task["_id"])
+
+    return {
+        "message": "Task updated successfully!",
+        "task": task
+    }
+
+
 
 @app.patch("/api/tasks/{task_id}")
-def patch_task(task_id: int, updated_data: TaskPatch):
+async def patch_task(task_id: str, updated_data: TaskPatch):
 
-    for task in tasks:
-        if task["id"] == task_id:
+    if not ObjectId.is_valid(task_id):
+        raise HTTPException(status_code=400, detail="Invalid task ID")
 
-            if updated_data.title is not None:
-                task["title"] = updated_data.title
-
-            if updated_data.completed is not None:
-                task["completed"] = updated_data.completed
-
-            return {
-                "message": "Task partially updated successfully!",
-                "task": task
-            }
-
-    raise HTTPException(
-        status_code=404,
-        detail="Task not found"
+    update_fields = updated_data.model_dump(
+        exclude_unset=True,
+        exclude_none=True
     )
+
+    if not update_fields:
+        raise HTTPException(
+            status_code=400,
+            detail="No valid fields provided for update"
+        )
+
+    result = await tasks_collection.update_one(
+        {"_id": ObjectId(task_id)},
+        {"$set": update_fields}
+    )
+
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Task not found")
+
+    task = await tasks_collection.find_one({"_id": ObjectId(task_id)})
+    task["_id"] = str(task["_id"])
+
+    return {
+        "message": "Task partially updated successfully!",
+        "task": task
+    }
+
 
 @app.delete("/api/tasks/{task_id}")
-def delete_task(task_id: int):
+async def delete_task(task_id: str):
 
-    for task in tasks:
-        if task["id"] == task_id:
+    if not ObjectId.is_valid(task_id):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid task ID"
+        )
 
-            tasks.remove(task)
-
-            return {
-                "message": "Task deleted successfully!",
-                "task": task
-            }
-
-    raise HTTPException(
-        status_code=404,
-        detail="Task not found"
+    result = await tasks_collection.delete_one(
+        {"_id": ObjectId(task_id)}
     )
+
+    if result.deleted_count == 0:
+        raise HTTPException(
+            status_code=404,
+            detail="Task not found"
+        )
+
+    return {"message": "Task deleted successfully"}
 
 @app.get("/api/tasks")
-def get_tasks():
-    return tasks
+async def get_tasks():
+    tasks = await tasks_collection.find().to_list(length=100)
 
-@app.get("/tasks/{task_id}")
-def get_task(task_id: int):
     for task in tasks:
-        if task["id"] == task_id:
-            return task
-    raise HTTPException(
-        status_code = 404,
-        detail = "Task not found"
-    )
+        task["_id"] = str(task["_id"])
+
+    return tasks
