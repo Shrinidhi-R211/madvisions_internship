@@ -61,3 +61,8 @@ python -m uvicorn main:app --reload
     If everything works, you'll see something similar to:   
         INFO: Uvicorn running on http://127.0.0.1:8000
         INFO: Application startup complete.
+
+
+If we open the folder directly from the main folder then the virtual env will not be established. To establish that we need go to "Ctrl + Shift + P " and then select interpreter at ==> C:\Users\Shrinidhi\Desktop\madvisions\Fast-api-learning-BackEnd\venv\Scripts\python.exe, If it isn’t listed, choose "Enter interpreter path" and browse to that file.
+
+Wait a few seconds for VS Code to refresh, then check whether the warnings disappear.
