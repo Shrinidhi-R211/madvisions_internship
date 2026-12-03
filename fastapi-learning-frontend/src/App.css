@@ -1,0 +1,538 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1d3029;
+  background: #f3f5f1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: block;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #f3f5f1;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(218, 232, 217, 0.58), transparent 34rem),
+    #f3f5f1;
+}
+
+.topbar,
+.page-content {
+  width: min(100% - 48px, 1040px);
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 0;
+  border-bottom: 1px solid #dfe5dd;
+}
+
+.brand {
+  color: #1d3029;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  text-decoration: none;
+}
+
+.brand span {
+  color: #6a9878;
+}
+
+.topbar-note {
+  color: #718078;
+  font-size: 0.9rem;
+}
+
+.page-content {
+  padding: 58px 0 76px;
+}
+
+.intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #6c8b75;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.intro h1 {
+  margin: 0;
+  color: #1b3027;
+  font-size: clamp(2.25rem, 5vw, 3.55rem);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 1.05;
+}
+
+.intro-text {
+  margin: 14px 0 0;
+  color: #77847c;
+  font-size: 1rem;
+}
+
+.date-label {
+  flex: 0 0 auto;
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  border: 1px solid #dce5da;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  color: #61766a;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  display: grid;
+  gap: 14px;
+  min-height: 128px;
+  padding: 22px 24px;
+  border: 1px solid #e1e7df;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8px 24px rgba(44, 64, 50, 0.035);
+}
+
+.stat-card span {
+  color: #718078;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.stat-card strong {
+  color: #213a2d;
+  font-size: 2rem;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.task-panel {
+  padding: 30px;
+  border: 1px solid #e1e7df;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(44, 64, 50, 0.055);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.panel-heading .eyebrow {
+  margin-bottom: 6px;
+}
+
+.panel-heading h2 {
+  margin: 0;
+  color: #20362b;
+  font-size: 1.5rem;
+  letter-spacing: -0.045em;
+}
+
+.task-count {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #f0f4ef;
+  color: #687a6d;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.add-task-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.add-task-form input,
+.edit-form input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dce4dc;
+  border-radius: 12px;
+  outline: none;
+  background: #fbfcfa;
+  color: #23372d;
+}
+
+.add-task-form input {
+  padding: 14px 16px;
+}
+
+.add-task-form input::placeholder {
+  color: #9aa69e;
+}
+
+.add-task-form input:focus,
+.edit-form input:focus {
+  border-color: #83a88c;
+  box-shadow: 0 0 0 3px rgba(106, 152, 120, 0.14);
+}
+
+.add-task-form button {
+  flex: 0 0 auto;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #315c43;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.add-task-form button:hover {
+  transform: translateY(-1px);
+  background: #254c36;
+}
+
+.add-task-form button span {
+  margin-left: 8px;
+  font-size: 1.1rem;
+}
+
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #edf0ec;
+  color: #89958d;
+  font-size: 0.82rem;
+}
+
+.filters {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #f5f7f4;
+}
+
+.filter-button {
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #76837a;
+  font-size: 0.78rem;
+}
+
+.filter-button.selected {
+  background: #fff;
+  color: #315c43;
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(35, 55, 45, 0.1);
+}
+
+.task-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 78px;
+  border-bottom: 1px solid #edf0ec;
+}
+
+.check-button {
+  display: grid;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1.5px solid #cbd7cc;
+  border-radius: 50%;
+  background: #fff;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.check-button.checked {
+  border-color: #6a9878;
+  background: #6a9878;
+}
+
+.task-copy {
+  display: grid;
+  flex: 1;
+  gap: 5px;
+  min-width: 0;
+}
+
+.task-title {
+  overflow-wrap: anywhere;
+  color: #304239;
+  font-size: 0.94rem;
+  font-weight: 650;
+}
+
+.task-title.completed {
+  color: #9aa59d;
+  text-decoration: line-through;
+}
+
+.task-status {
+  color: #a0aaa2;
+  font-size: 0.75rem;
+}
+
+.task-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.task-actions button,
+.edit-form button {
+  padding: 6px 2px;
+  border: 0;
+  background: transparent;
+  color: #7d8b81;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.task-actions button:hover,
+.edit-form button:hover {
+  color: #315c43;
+}
+
+.task-actions button:last-child {
+  color: #a77870;
+}
+
+.task-actions button:last-child:hover {
+  color: #a24f43;
+}
+
+.edit-form {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+}
+
+.edit-form input {
+  padding: 10px 12px;
+}
+
+.empty-state {
+  padding: 30px 10px;
+  color: #89958d;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 640px) {
+  .topbar,
+  .page-content {
+    width: min(100% - 32px, 1040px);
+  }
+
+  .topbar-note {
+    font-size: 0.78rem;
+  }
+
+  .page-content {
+    padding-top: 42px;
+  }
+
+  .intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .stats-grid {
+    gap: 9px;
+  }
+
+  .stat-card {
+    min-height: 105px;
+    gap: 10px;
+    padding: 16px 14px;
+  }
+
+  .stat-card span {
+    font-size: 0.72rem;
+  }
+
+  .stat-card strong {
+    font-size: 1.65rem;
+  }
+
+  .task-panel {
+    padding: 22px 18px;
+  }
+
+  .add-task-form {
+    flex-direction: column;
+  }
+
+  .add-task-form button {
+    min-height: 46px;
+  }
+
+  .list-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .task-row {
+    flex-wrap: wrap;
+    padding: 14px 0;
+  }
+
+  .task-actions {
+    width: calc(100% - 38px);
+    margin-left: 38px;
+  }
+
+  .edit-form {
+    flex-wrap: wrap;
+  }
+
+  .edit-form input {
+    flex-basis: 100%;
+  }
+}
+
+.request-error {
+  margin: -10px 0 18px;
+  color: #a24f43;
+  font-size: 0.84rem;
+}
+
+.delete-confirmation-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgba(20, 24, 35, 0.5);
+  }
+
+  .delete-confirmation-modal {
+    width: min(100%, 28rem);
+    padding: 1.5rem;
+    border-radius: 16px;
+    background: var(--surface, #fff);
+    color: var(--text, #20242d);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+  }
+
+  .delete-confirmation-modal h2 {
+    margin: 0.25rem 0 0.75rem;
+  }
+
+  .delete-confirmation-modal p {
+    line-height: 1.5;
+  }
+
+  .delete-confirmation-warning {
+    color: #a33a32;
+    font-weight: 600;
+  }
+
+  .delete-confirmation-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .delete-confirmation-actions button {
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid #d8dbe2;
+    border-radius: 8px;
+    background: #fff;
+    color: #20242d;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .delete-confirmation-actions .confirm-delete-button {
+    border-color: #b83232;
+    background: #b83232;
+    color: #fff;
+  }
+
+  .delete-confirmation-actions button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+  }
+
+  .delete-confirmation-error {
+    color: #a33a32;
+  }
