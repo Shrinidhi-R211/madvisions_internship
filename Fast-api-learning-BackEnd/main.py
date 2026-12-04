@@ -26,7 +26,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins = [
     "http://localhost:5173",
-    "http://localhost:3000"
+    "http://localhost:3000",
+    "https://fastapi-learning-frontend-beta.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
